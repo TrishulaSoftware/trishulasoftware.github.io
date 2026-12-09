@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command Web v2.0 — Sovereign SDLC &amp; Fractal WBS | Trishula Software</title>
+  <link rel="icon" type="image/webp" href="../assets/trishula_logo3.webp">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cyber: {
+              bg: '#06090f',
+              card: 'rgba(13, 19, 32, 0.78)',
+              cyan: '#00f0ff',
+              emerald: '#00ff9d',
+              gold: '#ffd700',
+              crimson: '#ff3366'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#06090f] text-slate-100 min-h-screen selection:bg-cyan-500/30 selection:text-cyan-300">
+
+  <!-- Top Telemetry Ribbon -->
+  <div class="border-b border-cyan-500/20 bg-slate-950/90 backdrop-blur-md text-xs font-mono py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-slate-400">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 text-emerald-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          COMMAND WEB v2.0 // SOVEREIGN WBS
+        </span>
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <span class="hidden sm:inline">LOCAL $0 AGENT QUEUE</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="../index.html" class="text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-1">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Portal
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#06090f]/90 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-3 group">
+        <img src="../assets/trishula_logo3.webp" alt="Trishula Software" class="w-9 h-9 rounded-lg border border-cyan-500/30 group-hover:border-cyan-400 transition-colors">
+        <div>
+          <span class="font-bold tracking-wider text-white text-sm sm:text-base">TRISHULA <span class="text-cyan-400">COMMAND WEB</span></span>
+          <p class="text-[10px] font-mono text-slate-400 tracking-widest uppercase">Fractal WBS &amp; Timed SDLC Engine</p>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#live-web" class="hover:text-cyan-400 transition-colors">Live Spider-Web</a>
+        <a href="#sdlc-matrix" class="hover:text-cyan-400 transition-colors">6-Stage SDLC</a>
+        <a href="#architecture" class="hover:text-cyan-400 transition-colors">Architecture</a>
+        <a href="../index.html" class="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/20 transition-all">Main Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+    <!-- Hero Section -->
+    <section class="relative rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-slate-900/90 via-[#0a101d] to-slate-950 p-8 sm:p-12 overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,240,255,0.08),transparent_50%)] pointer-events-none"></div>
+      <div class="relative z-10 max-w-3xl space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono">
+          <i data-lucide="network" class="w-3.5 h-3.5"></i>
+          OBSIDIAN-STYLE FORCE-DIRECTED WORKBENCH
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+          Trishula <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">Command Web</span>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          A sovereign, zero-costWork Breakdown Structure (WBS) and timed SDLC orchestration graph. Every conversation, repository, and autonomous agent task lives as a living node with per-node To-Do checklists, CI/CD pipelines, and embedded SWOT feedback loops.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#live-web" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-cyan-500 text-slate-950 font-semibold text-sm hover:bg-cyan-400 transition-colors">
+            <i data-lucide="play" class="w-4 h-4"></i> Launch Interactive Web
+          </a>
+          <a href="#sdlc-matrix" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-200 font-medium text-sm hover:border-cyan-500/40 transition-colors">
+            <i data-lucide="git-branch" class="w-4 h-4"></i> View 6-Stage SDLC
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Spider-Web Canvas -->
+    <section id="live-web" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2.5">
+            <i data-lucide="cpu" class="w-6 h-6 text-cyan-400"></i>
+            Interactive Command Web Graph
+          </h2>
+          <p class="text-sm text-slate-400 mt-1">Drag nodes, filter by cluster, and inspect live per-node To-Do checklists.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="cluster-filters">
+          <button data-cluster="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-mono border border-cyan-500/50 bg-cyan-500/20 text-cyan-300">All Nodes</button>
+          <button data-cluster="infra" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-cyan-500/40">Infra</button>
+          <button data-cluster="quant" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-emerald-500/40">Quant</button>
+          <button data-cluster="academic" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-amber-500/40">Academic</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Canvas Container -->
+        <div class="lg:col-span-2 rounded-2xl border border-slate-800 bg-[#080d17] overflow-hidden relative min-h-[460px]">
+          <canvas id="webCanvas" class="w-full h-[460px] block cursor-grab active:cursor-grabbing"></canvas>
+          <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-slate-950/80 border border-slate-800 text-[11px] font-mono text-slate-400">
+            Drag nodes • Click to inspect To-Do &amp; SWOT
+          </div>
+        </div>
+
+        <!-- Node Inspector -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span id="inspector-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">INFRA</span>
+              <span id="inspector-status" class="text-xs font-mono text-emerald-400">ACTIVE</span>
+            </div>
+            <div>
+              <h3 id="inspector-title" class="text-xl font-bold text-white">Command Web Core</h3>
+              <p id="inspector-desc" class="text-sm text-slate-400 mt-1">Central force-directed WBS hub coordinating local agents, CI/CD pipelines, and SWOT telemetry.</p>
+            </div>
+            <div class="border-t border-slate-800 pt-4">
+              <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">Per-Node To-Do Checklist</h4>
+              <ul id="inspector-todos" class="space-y-2 text-sm text-slate-300"></ul>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
+            <span>COST: $0.00 (LOCAL)</span>
+            <span>SYNC: MERKLE-VERIFIED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Stage Timed SDLC Matrix -->
+    <section id="sdlc-matrix" class="space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white flex items-center gap-2.5">
+          <i data-lucide="layers" class="w-6 h-6 text-emerald-400"></i>
+          6-Stage Timed SDLC Matrix
+        </h2>
+        <p class="text-sm text-slate-400 mt-1">Every node progresses through six deterministic stages with automated gates and zero cloud lock-in.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/50 space-y-2">
+          <div class="text-xs font-mono text-cyan-400">STAGE 01 // RECON</div>
+          <h3 class="font-bold text-white">Signal &amp; Dossier Harvest</h3>
+          <p class="text-sm text-slate-400">Ingests external CVEs, market telemetry, and academic specs into local Qdrant &amp; SQLite ledgers.</p>
+        </div>
+        <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/50 space-y-2">
+          <div class="text-xs font-mono text-cyan-400">STAGE 02 // SPEC</div>
+          <h3 class="font-bold text-white">Fractal WBS Decomposition</h3>
+          <p class="text-sm text-slate-400">Breaks goals into atomic sub-branches with explicit dependencies and per-node To-Do lists.</p>
+        </div>
+        <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/50 space-y-2">
+          <div class="text-xs font-mono text-emerald-400">STAGE 03 // BUILD</div>
+          <h3 class="font-bold text-white">Local $0 Agent Execution</h3>
+          <p class="text-sm text-slate-400">Dispatches tasks to local Ollama / Python / Rust workers with deterministic clock-floor logging.</p>
+        </div>
+        <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/50 space-y-2">
+          <div class="text-xs font-mono text-emerald-400">STAGE 04 // AUDIT</div>
+          <h3 class="font-bold text-white">AST Guillotine &amp; Proof Gate</h3>
+          <p class="text-sm text-slate-400">Static reachability pruning and cryptographic verification before any artifact is promoted.</p>
+        </div>
+        <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/50 space-y-2">
+          <div class="text-xs font-mono text-amber-400">STAGE 05 // DEPLOY</div>
+          <h3 class="font-bold text-white">GitHub Pages &amp; Netra Sync</h3>
+          <p class="text-sm text-slate-400">Automated CI/CD push to static portals, Discord webhooks, and Netra Gateway endpoints.</p>
+        </div>
+        <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/50 space-y-2">
+          <div class="text-xs font-mono text-amber-400">STAGE 06 // SWOT</div>
+          <h3 class="font-bold text-white">Autonomous SWOT Loop</h3>
+          <p class="text-sm text-slate-400">Continuous Strengths/Weaknesses/Opportunities/Threats scoring feeds back into Stage 01.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Highlights -->
+    <section id="architecture" class="rounded-2xl border border-slate-800 bg-slate-900/40 p-8 space-y-6">
+      <h2 class="text-2xl font-bold text-white">Core Architectural Pillars</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+        <div class="space-y-2">
+          <h3 class="font-semibold text-cyan-300 flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4"></i> 100% Local Sovereignty
+          </h3>
+          <p class="text-slate-400">Zero external SaaS dependencies for task graphs. All state, checklists, and Merkle anchors reside on local NVMe storage.</p>
+        </div>
+        <div class="space-y-2">
+          <h3 class="font-semibold text-emerald-300 flex items-center gap-2">
+            <i data-lucide="workflow" class="w-4 h-4"></i> CI/CD Conversation Routing
+          </h3>
+          <p class="text-slate-400">Each pinned conversation maps to a satellite node, keeping build pipelines, academic tracks, and quant engines isolated yet linked.</p>
+        </div>
+        <div class="space-y-2">
+          <h3 class="font-semibold text-amber-300 flex items-center gap-2">
+            <i data-lucide="activity" class="w-4 h-4"></i> Real-Time Pulse Telemetry
+          </h3>
+          <p class="text-slate-400">Integrates directly with Trishula Sitreps and Discord webhooks for human-in-the-loop authorization when needed.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500 font-mono">
+    <p>TRISHULA SOFTWARE LLC // ARCHITECT: CLIFF FINNEYFROCK // PIERCE THE HEAVENS</p>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const nodes = [
+      { id: 'core', label: 'Command Web Core', cluster: 'infra', status: 'ACTIVE', desc: 'Central force-directed WBS hub coordinating local agents and CI/CD.', todos: [
+        { text: 'Sync fractal WBS state to local SQLite', done: true },
+        { text: 'Publish live Command Web portal page', done: true },
+        { text: 'Wire 9:00 PM EST automated Pulse hook', done: false }
+      ]},
+      { id: 'netra', label: 'Netra Gateway', cluster: 'infra', status: 'ONLINE :8089', desc: 'Local airlock & Cloudflare ingress tunnel for sovereign telemetry.', todos: [
+        { text: 'Verify port 8089 healthcheck', done: true },
+        { text: 'Enforce SOCKS5 mesh egress', done: true }
+      ]},
+      { id: 'sbm', label: 'SBM Quant Engine', cluster: 'quant', status: 'ARMED', desc: 'Sports Betting Model delivering 5-point dossiers and alt-floor cushions.', todos: [
+        { text: 'Scan daily EST schedule across channels', done: true },
+        { text: 'Restore CLV odds_snapshots capture', done: false }
+      ]},
+      { id: 'aegis', label: 'Aegis-Arb', cluster: 'quant', status: '4 ACTIVE', desc: 'DFS discrepancy & middle machine with 15-45m latency edge.', todos: [
+        { text: 'Monitor 1 armed middle window', done: true },
+        { text: 'Log deterministic settlement receipts', done: true }
+      ]},
+      { id: 'delphi', label: 'Delphi Markets', cluster: 'quant', status: '4 CONTRACTS', desc: 'Prediction market mispricing swarm on Kalshi & Polymarket.', todos: [
+        { text: 'Track CME FedWatch macro baseline', done: true },
+        { text: 'Ingest CVE market panic signals', done: false }
+      ]},
+      { id: 'wgu', label: 'WGU CS / MSCS', cluster: 'academic', status: 'IN PROGRESS', desc: 'Academic transfer pipeline: Discrete Math I -> WGU BSCS -> MSCS.', todos: [
+        { text: 'Complete CS 204 Database Programming', done: true },
+        { text: 'Finish Discrete Math I & transfer credits', done: false }
+      ]},
+      { id: 'discord', label: 'SwarmRebuild', cluster: 'infra', status: 'LIVE', desc: 'Structured Discord broadcast terminal with locked info channels.', todos: [
+        { text: 'Configure welcome, about-us, rules', done: true },
+        { text: 'Validate test-pulse webhook schedule', done: false }
+      ]}
+    ];
+
+    const edges = [
+      ['core', 'netra'], ['core', 'sbm'], ['core', 'aegis'],
+      ['core', 'delphi'], ['core', 'wgu'], ['core', 'discord'],
+      ['sbm', 'aegis'], ['aegis', 'delphi'], ['netra', 'discord']
+    ];
+
+    const colors = { infra: '#00f0ff', quant: '#00ff9d', academic: '#ffd700' };
+    const canvas = document.getElementById('webCanvas');
+    const ctx = canvas.getContext('2d');
+    let activeCluster = 'all';
+    let selectedNode = nodes[0];
+    let dragging = null;
+
+    function resize() {
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = 460;
+      nodes.forEach((n, i) => {
+        if (!n.x) {
+          const angle = (i / nodes.length) * Math.PI * 2;
+          n.x = canvas.width / 2 + Math.cos(angle) * 140;
+          n.y = canvas.height / 2 + Math.sin(angle) * 120;
+          n.vx = 0; n.vy = 0;
+        }
+      });
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function renderInspector(node) {
+      selectedNode = node;
+      document.getElementById('inspector-badge').textContent = node.cluster.toUpperCase();
+      document.getElementById('inspector-status').textContent = node.status;
+      document.getElementById('inspector-title').textContent = node.label;
+      document.getElementById('inspector-desc').textContent = node.desc;
+      const list = document.getElementById('inspector-todos');
+      list.innerHTML = node.todos.map(t => `
+        <li class="flex items-start gap-2">
+          <span class="mt-0.5 w-4 h-4 rounded border ${t.done ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'border-slate-600 text-transparent'} flex items-center justify-center text-[10px]">✓</span>
+          <span class="${t.done ? 'line-through text-slate-500' : 'text-slate-200'}">${t.text}</span>
+        </li>
+      `).join('');
+    }
+    renderInspector(nodes[0]);
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCluster = btn.dataset.cluster;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('border-cyan-500/50', 'bg-cyan-500/20', 'text-cyan-300');
+          b.classList.add('border-slate-700', 'bg-slate-900/80', 'text-slate-300');
+        });
+        btn.classList.add('border-cyan-500/50', 'bg-cyan-500/20', 'text-cyan-300');
+      });
+    });
+
+    canvas.addEventListener('mousedown', e => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      const hit = nodes.find(n => Math.hypot(n.x - mx, n.y - my) < 22);
+      if (hit) { dragging = hit; renderInspector(hit); }
+    });
+    window.addEventListener('mousemove', e => {
+      if (!dragging) return;
+      const rect = canvas.getBoundingClientRect();
+      dragging.x = Math.max(30, Math.min(canvas.width - 30, e.clientX - rect.left));
+      dragging.y = Math.max(30, Math.min(canvas.height - 30, e.clientY - rect.top));
+    });
+    window.addEventListener('mouseup', () => { dragging = null; });
+
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Simple spring + repulsion
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[j].x - nodes[i].x, dy = nodes[j].y - nodes[i].y;
+          const dist = Math.max(1, Math.hypot(dx, dy));
+          const rep = 1800 / (dist * dist);
+          nodes[i].vx -= (dx / dist) * rep; nodes[i].vy -= (dy / dist) * rep;
+          nodes[j].vx += (dx / dist) * rep; nodes[j].vy += (dy / dist) * rep;
+        }
+      }
+      edges.forEach(([aId, bId]) => {
+        const a = nodes.find(n => n.id === aId), b = nodes.find(n => n.id === bId);
+        const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy);
+        const force = (dist - 140) * 0.015;
+        a.vx += (dx / dist) * force; a.vy += (dy / dist) * force;
+        b.vx -= (dx / dist) * force; b.vy -= (dy / dist) * force;
+      });
+      nodes.forEach(n => {
+        if (n !== dragging) {
+          n.vx += (canvas.width / 2 - n.x) * 0.002;
+          n.vy += (canvas.height / 2 - n.y) * 0.002;
+          n.vx *= 0.85; n.vy *= 0.85;
+          n.x = Math.max(30, Math.min(canvas.width - 30, n.x + n.vx));
+          n.y = Math.max(30, Math.min(canvas.height - 30, n.y + n.vy));
+        }
+      });
+
+      // Draw edges
+      edges.forEach(([aId, bId]) => {
+        const a = nodes.find(n => n.id === aId), b = nodes.find(n => n.id === bId);
+        const dim = activeCluster !== 'all' && a.cluster !== activeCluster && b.cluster !== activeCluster;
+        ctx.strokeStyle = dim ? 'rgba(51,65,85,0.2)' : 'rgba(0,240,255,0.25)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      });
+
+      // Draw nodes
+      nodes.forEach(n => {
+        const dim = activeCluster !== 'all' && n.cluster !== activeCluster;
+        const c = colors[n.cluster];
+        ctx.globalAlpha = dim ? 0.25 : 1;
+        ctx.fillStyle = '#0d1320';
+        ctx.strokeStyle = n === selectedNode ? '#ffffff' : c;
+        ctx.lineWidth = n === selectedNode ? 3 : 2;
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.id === 'core' ? 18 : 13, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '12px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(n.label, n.x, n.y + 28);
+        ctx.globalAlpha = 1;
+      });
+
+      requestAnimationFrame(tick);
+    }
+    tick();
+  </script>
+</body>
+</html>
