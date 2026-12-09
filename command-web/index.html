@@ -107,9 +107,9 @@
         </div>
         <div class="flex flex-wrap gap-2" id="cluster-filters">
           <button data-cluster="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-mono border border-cyan-500/50 bg-cyan-500/20 text-cyan-300">All Nodes</button>
-          <button data-cluster="infra" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-cyan-500/40">Infra</button>
-          <button data-cluster="quant" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-emerald-500/40">Quant</button>
-          <button data-cluster="academic" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-amber-500/40">Academic</button>
+          <button data-cluster="systems" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-cyan-500/40">Systems</button>
+          <button data-cluster="pipelines" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-emerald-500/40">Pipelines</button>
+          <button data-cluster="research" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-amber-500/40">Research</button>
         </div>
       </div>
 
@@ -226,44 +226,44 @@
     lucide.createIcons();
 
     const nodes = [
-      { id: 'core', label: 'Command Web Core', cluster: 'infra', status: 'ACTIVE', desc: 'Central force-directed WBS hub coordinating local agents and CI/CD.', todos: [
-        { text: 'Sync fractal WBS state to local SQLite', done: true },
+      { id: 'core', label: 'Command Web Core', cluster: 'systems', status: 'ACTIVE', desc: 'Central force-directed WBS hub coordinating local agents and CI/CD.', todos: [
+        { text: 'Sync fractal WBS state to local store', done: true },
         { text: 'Publish live Command Web portal page', done: true },
-        { text: 'Wire 9:00 PM EST automated Pulse hook', done: false }
+        { text: 'Wire scheduled telemetry hook', done: false }
       ]},
-      { id: 'netra', label: 'Netra Gateway', cluster: 'infra', status: 'ONLINE :8089', desc: 'Local airlock & Cloudflare ingress tunnel for sovereign telemetry.', todos: [
-        { text: 'Verify port 8089 healthcheck', done: true },
-        { text: 'Enforce SOCKS5 mesh egress', done: true }
+      { id: 'gateway', label: 'API Gateway', cluster: 'systems', status: 'ONLINE', desc: 'Local ingress router and tunnel for sovereign telemetry.', todos: [
+        { text: 'Verify gateway healthcheck endpoint', done: true },
+        { text: 'Enforce encrypted mesh egress', done: true }
       ]},
-      { id: 'sbm', label: 'SBM Quant Engine', cluster: 'quant', status: 'ARMED', desc: 'Sports Betting Model delivering 5-point dossiers and alt-floor cushions.', todos: [
-        { text: 'Scan daily EST schedule across channels', done: true },
-        { text: 'Restore CLV odds_snapshots capture', done: false }
+      { id: 'analytics', label: 'Analytics Engine', cluster: 'pipelines', status: 'ARMED', desc: 'Automated scoring pipeline delivering structured 5-point dossiers.', todos: [
+        { text: 'Scan daily schedule across feeds', done: true },
+        { text: 'Enable historical snapshot capture', done: false }
       ]},
-      { id: 'aegis', label: 'Aegis-Arb', cluster: 'quant', status: '4 ACTIVE', desc: 'DFS discrepancy & middle machine with 15-45m latency edge.', todos: [
-        { text: 'Monitor 1 armed middle window', done: true },
+      { id: 'router', label: 'Signal Router', cluster: 'pipelines', status: '4 ACTIVE', desc: 'Low-latency discrepancy detector with deterministic receipts.', todos: [
+        { text: 'Monitor active arbitrage windows', done: true },
         { text: 'Log deterministic settlement receipts', done: true }
       ]},
-      { id: 'delphi', label: 'Delphi Markets', cluster: 'quant', status: '4 CONTRACTS', desc: 'Prediction market mispricing swarm on Kalshi & Polymarket.', todos: [
-        { text: 'Track CME FedWatch macro baseline', done: true },
-        { text: 'Ingest CVE market panic signals', done: false }
+      { id: 'streamer', label: 'Event Streamer', cluster: 'pipelines', status: '4 STREAMS', desc: 'Real-time event ingestion and anomaly detection swarm.', todos: [
+        { text: 'Track macro baseline feed', done: true },
+        { text: 'Ingest real-time alert signals', done: false }
       ]},
-      { id: 'wgu', label: 'WGU CS / MSCS', cluster: 'academic', status: 'IN PROGRESS', desc: 'Academic transfer pipeline: Discrete Math I -> WGU BSCS -> MSCS.', todos: [
-        { text: 'Complete CS 204 Database Programming', done: true },
-        { text: 'Finish Discrete Math I & transfer credits', done: false }
+      { id: 'research', label: 'R&D Sandbox', cluster: 'research', status: 'IN PROGRESS', desc: 'Experimental prototyping and algorithm verification track.', todos: [
+        { text: 'Complete core benchmark suite', done: true },
+        { text: 'Finalize validation & transfer tests', done: false }
       ]},
-      { id: 'discord', label: 'SwarmRebuild', cluster: 'infra', status: 'LIVE', desc: 'Structured Discord broadcast terminal with locked info channels.', todos: [
-        { text: 'Configure welcome, about-us, rules', done: true },
-        { text: 'Validate test-pulse webhook schedule', done: false }
+      { id: 'relay', label: 'Webhook Relay', cluster: 'systems', status: 'LIVE', desc: 'Structured broadcast terminal with locked status channels.', todos: [
+        { text: 'Configure channel routing rules', done: true },
+        { text: 'Validate scheduled webhook pulse', done: false }
       ]}
     ];
 
     const edges = [
-      ['core', 'netra'], ['core', 'sbm'], ['core', 'aegis'],
-      ['core', 'delphi'], ['core', 'wgu'], ['core', 'discord'],
-      ['sbm', 'aegis'], ['aegis', 'delphi'], ['netra', 'discord']
+      ['core', 'gateway'], ['core', 'analytics'], ['core', 'router'],
+      ['core', 'streamer'], ['core', 'research'], ['core', 'relay'],
+      ['analytics', 'router'], ['router', 'streamer'], ['gateway', 'relay']
     ];
 
-    const colors = { infra: '#00f0ff', quant: '#00ff9d', academic: '#ffd700' };
+    const colors = { systems: '#00f0ff', pipelines: '#00ff9d', research: '#ffd700' };
     const canvas = document.getElementById('webCanvas');
     const ctx = canvas.getContext('2d');
     let activeCluster = 'all';
