@@ -254,12 +254,17 @@
       { id: 'relay', label: 'Webhook Relay', cluster: 'systems', status: 'LIVE', desc: 'Structured broadcast terminal with locked status channels.', todos: [
         { text: 'Configure channel routing rules', done: true },
         { text: 'Validate scheduled webhook pulse', done: false }
+      ]},
+      { id: 'expansion', label: 'Lang Expansion', cluster: 'systems', status: 'PLANNED', desc: 'Verified-only multi-language blitz: Rust, C++20, React/Next.js, PostgreSQL, Terraform/K8s.', todos: [
+        { text: 'Build & test Rust (cargo test) + C++20 (ctest)', done: false },
+        { text: 'Build & test React, PostgreSQL, Terraform/K8s', done: false }
       ]}
     ];
 
     const edges = [
       ['core', 'gateway'], ['core', 'analytics'], ['core', 'router'],
       ['core', 'streamer'], ['core', 'research'], ['core', 'relay'],
+      ['core', 'expansion'],
       ['analytics', 'router'], ['router', 'streamer'], ['gateway', 'relay']
     ];
 
