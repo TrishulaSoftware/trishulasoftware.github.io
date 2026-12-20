@@ -82,7 +82,7 @@
           Trishula <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">Command Web</span>
         </h1>
         <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-          A sovereign, zero-costWork Breakdown Structure (WBS) and timed SDLC orchestration graph. Every conversation, repository, and autonomous agent task lives as a living node with per-node To-Do checklists, CI/CD pipelines, and embedded SWOT feedback loops.
+          A sovereign, zero-cost Work Breakdown Structure (WBS) and timed SDLC orchestration graph. Every conversation, repository, and autonomous agent task lives as a living node with per-node To-Do checklists, CI/CD pipelines, and embedded SWOT feedback loops.
         </p>
         <div class="flex flex-wrap gap-3 pt-2">
           <a href="#live-web" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-cyan-500 text-slate-950 font-semibold text-sm hover:bg-cyan-400 transition-colors">
@@ -274,7 +274,7 @@
       canvas.width = canvas.parentElement.clientWidth;
       canvas.height = 460;
       nodes.forEach((n, i) => {
-        if (!n.x) {
+        if (n.x === undefined) {
           const angle = (i / nodes.length) * Math.PI * 2;
           n.x = canvas.width / 2 + Math.cos(angle) * 140;
           n.y = canvas.height / 2 + Math.sin(angle) * 120;
@@ -292,12 +292,21 @@
       document.getElementById('inspector-title').textContent = node.label;
       document.getElementById('inspector-desc').textContent = node.desc;
       const list = document.getElementById('inspector-todos');
-      list.innerHTML = node.todos.map(t => `
-        <li class="flex items-start gap-2">
-          <span class="mt-0.5 w-4 h-4 rounded border ${t.done ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'border-slate-600 text-transparent'} flex items-center justify-center text-[10px]">✓</span>
-          <span class="${t.done ? 'line-through text-slate-500' : 'text-slate-200'}">${t.text}</span>
-        </li>
-      `).join('');
+      list.replaceChildren(...node.todos.map(t => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2';
+
+        const check = document.createElement('span');
+        check.className = `mt-0.5 w-4 h-4 rounded border ${t.done ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'border-slate-600 text-transparent'} flex items-center justify-center text-[10px]`;
+        check.textContent = '✓';
+
+        const label = document.createElement('span');
+        label.className = t.done ? 'line-through text-slate-500' : 'text-slate-200';
+        label.textContent = t.text;
+
+        li.append(check, label);
+        return li;
+      }));
     }
     renderInspector(nodes[0]);
 
@@ -341,7 +350,7 @@
       }
       edges.forEach(([aId, bId]) => {
         const a = nodes.find(n => n.id === aId), b = nodes.find(n => n.id === bId);
-        const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy);
+        const dx = b.x - a.x, dy = b.y - a.y, dist = Math.max(1, Math.hypot(dx, dy));
         const force = (dist - 140) * 0.015;
         a.vx += (dx / dist) * force; a.vy += (dy / dist) * force;
         b.vx -= (dx / dist) * force; b.vy -= (dy / dist) * force;
