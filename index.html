@@ -1746,6 +1746,40 @@
   </section>
 
   <!-- 8. FOOTER -->
+  <!-- Example Projects Section -->
+  <section id="example-projects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/80">
+    <div class="mb-8">
+      <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest mb-2">Production Case Studies</div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white">Example Projects</h2>
+      <p class="text-sm text-slate-400 mt-1">Real-world architectures engineered for deterministic execution, telemetry, and multi-channel dispatch.</p>
+    </div>
+
+    <div class="rounded-2xl border border-cyan-500/30 bg-slate-900/60 p-6 sm:p-8 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="px-2.5 py-1 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 text-xs font-mono">FOREX &amp; WEBHOOK TELEMETRY</span>
+        <span class="text-xs font-mono text-emerald-400">OANDA v20 API → DISCORD WEBHOOK</span>
+      </div>
+      <h3 class="text-xl font-bold text-white">Oanda Forex Bot &amp; Discord Webhook Relay</h3>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        An automated Python market-telemetry pipeline that connects to the <strong>Oanda v20 REST &amp; Streaming API</strong>, monitors major currency pairs (<code>EUR_USD</code>, <code>GBP_USD</code>, <code>USD_JPY</code>) alongside FXStreet RSS catalysts, evaluates risk/spread thresholds locally, renders chart snapshots, and dispatches structured embed payloads + PNG charts directly into <strong>Discord</strong> channels via authenticated webhooks.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs font-mono">
+        <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+          <div class="text-cyan-400 mb-1">1. INGEST</div>
+          <div class="text-slate-400">Polls/streams Oanda v20 pricing &amp; candles using env-isolated API tokens.</div>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+          <div class="text-emerald-400 mb-1">2. EVALUATE &amp; RENDER</div>
+          <div class="text-slate-400">Computes spread/volatility gates &amp; generates matplotlib PNG chart snapshots.</div>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+          <div class="text-amber-400 mb-1">3. DISCORD DISPATCH</div>
+          <div class="text-slate-400">Posts multipart JSON embeds + chart PNGs to Discord webhooks with retry/rate-limit handling.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="border-t border-slate-800/80 bg-black py-12 text-xs font-mono text-slate-500">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="space-y-1 text-center md:text-left">
